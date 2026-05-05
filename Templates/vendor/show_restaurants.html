@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .restaurant-card {
+        border-radius: 20px;
+        background: rgba(255,255,255,0.92);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        padding: 15px;
+        transition: all 0.25s ease;
+    }
+
+    .restaurant-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    }
+
+    .restaurant-img {
+        height: 140px;
+        width: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+
+    .badge-soft {
+        background: #ffe3e3;
+        color: #ff6b6b;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    .action-btn {
+        border-radius: 10px;
+        font-size: 12px;
+        padding: 6px 10px;
+        margin-top: 5px;
+    }
+
+    .nav-btn {
+        border-radius: 10px;
+        font-size: 14px;
+    }
+</style>
+
+<!-- HEADER -->
+<div class="header">
+
+    <h3 class="fw-bold">⭐ My Restaurants</h3>
+
+    <div class="d-flex gap-2">
+        <a href="{% url 'add_restaurant_page' %}" class="btn btn-primary nav-btn">
+            ➕ Add Restaurant
+        </a>
+
+        <a href="/" class="btn btn-outline-dark nav-btn">
+            🏠 Home
+        </a>
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+{% for restaurant in restaurants %}
+<div class="col-md-4">
+
+    <div class="restaurant-card">
+
+        <!-- IMAGE -->
+        <img src="{{ restaurant.picture }}" 
+             alt="{{ restaurant.name }}" 
+             class="restaurant-img mb-2">
+
+        <!-- DETAILS -->
+        <h5 class="fw-semibold">{{ restaurant.name }}</h5>
+
+        <span class="badge-soft">
+            {{ restaurant.cuisine }}
+        </span>
+
+        <p class="text-muted small mt-2">
+            ⭐ {{ restaurant.rating }}/5
+        </p>
+
+        <!-- ACTIONS -->
+        <div class="mt-2 d-flex flex-wrap gap-1">
+
+            <a href="{% url 'restaurant_menu' restaurant.id %}" 
+               class="btn btn-outline-primary action-btn">
+                🍽 Menu
+            </a>
+
+            <a href="{% url 'update_restaurant_page' restaurant.id %}" 
+               class="btn btn-outline-success action-btn">
+                ✏ Update
+            </a>
+
+            <form method="POST" action="{% url 'delete_restaurant' restaurant.id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit"
+                        class="btn btn-outline-danger action-btn"
+                        onclick="return confirm('Delete this restaurant?')">
+                    🗑 Delete
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="text-center mt-5">
+    <h5 class="text-muted">No restaurants added yet 😕</h5>
+
+    <a href="{% url 'add_restaurant_page' %}" class="btn btn-primary mt-3">
+        ➕ Add Your First Restaurant
+    </a>
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

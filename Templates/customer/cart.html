@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .cart-card {
+        border-radius: 20px;
+        backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .cart-item {
+        padding: 14px 10px;
+        border-radius: 12px;
+        transition: all 0.2s ease;
+    }
+
+    .cart-item:hover {
+        background: rgba(0,0,0,0.03);
+    }
+
+    .qty-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .price-text {
+        min-width: 70px;
+        text-align: right;
+    }
+
+    .total-box {
+        background: #fff5f5;
+        border-radius: 14px;
+        padding: 14px;
+    }
+
+    .checkout-btn {
+        border-radius: 14px;
+        font-weight: 600;
+        padding: 12px;
+        transition: all 0.2s ease;
+    }
+
+    .checkout-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255,107,107,0.3);
+    }
+
+    .nav-btn {
+        border-radius: 10px;
+        font-size: 14px;
+    }
+</style>
+
+<!-- HEADER + NAV -->
+<div class="cart-header">
+
+    <h3 class="fw-bold">🛒 My Cart</h3>
+
+    <div class="d-flex gap-2">
+        <a href="/" class="btn btn-outline-secondary nav-btn">
+            ⬅ Continue Shopping
+        </a>
+
+        <a href="/orders/history/" class="btn btn-outline-dark nav-btn">
+            📦 Orders
+        </a>
+    </div>
+
+</div>
+
+{% if order %}
+
+<div class="card cart-card p-4">
+
+    {% for i in order.orderitem_set.all %}
+    <div class="cart-item d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+        <!-- ITEM INFO -->
+        <div style="min-width: 140px;">
+            <div class="fw-semibold">{{ i.item.name }}</div>
+            <small class="text-muted">₹{{ i.item.price }} each</small>
+        </div>
+
+        <!-- QUANTITY -->
+        <div class="d-flex align-items-center gap-2">
+            <a href="/orders/decrease/{{ i.id }}/" class="btn btn-outline-danger qty-btn">−</a>
+            <span class="fw-bold">{{ i.quantity }}</span>
+            <a href="/orders/increase/{{ i.id }}/" class="btn btn-outline-success qty-btn">+</a>
+        </div>
+
+        <!-- PRICE -->
+        <div class="fw-semibold price-text">
+            ₹{{ i.get_total }}
+        </div>
+
+    </div>
+    {% endfor %}
+
+    <hr>
+
+    <!-- TOTAL -->
+    <div class="d-flex justify-content-between align-items-center total-box mb-3">
+        <span class="fw-semibold">Total Amount</span>
+        <span class="fw-bold fs-5">₹{{ order.total_price }}</span>
+    </div>
+
+    <!-- CTA -->
+    <a href="/orders/checkout/" class="btn btn-primary w-100 checkout-btn">
+        🚀 Proceed to Checkout
+    </a>
+
+</div>
+
+{% else %}
+
+<div class="text-center mt-5">
+    <h5 class="text-muted">Your cart is empty 😕</h5>
+
+    <a href="/" class="btn btn-primary mt-3">
+        🍽️ Browse Restaurants
+    </a>
+</div>
+
+{% endif %}
+
+{% endblock %}

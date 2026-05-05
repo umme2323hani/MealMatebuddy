@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .menu-header {
+        display: flex;
+        justify-content: space-between;
+        background: rgba(237, 217, 217, 0.92);
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .menu-card {
+        border-radius: 20px;
+        background: rgba(255,255,255,0.92);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        padding: 18px;
+        transition: all 0.25s ease;
+    }
+
+    .menu-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    }
+
+    .price-tag {
+        background: #fff0f0;
+        color: #ff6b6b;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .action-btn {
+        border-radius: 10px;
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+
+    .nav-btn {
+        border-radius: 10px;
+        font-size: 14px;
+    }
+</style>
+
+<!-- HEADER -->
+<div class="menu-header">
+
+    <h3 class="fw-bold">🍽 Menu - {{ restaurant.name }}</h3>
+
+    <div class="d-flex gap-2">
+        <a href="/vendor/menu/add/{{ restaurant.id }}/" class="btn btn-primary nav-btn">
+            ➕ Add Item
+        </a>
+
+        <a href="/vendor/" class="btn btn-outline-secondary nav-btn">
+            ⬅ Dashboard
+        </a>
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+{% for item in items %}
+<div class="col-md-4">
+
+    <div class="menu-card">
+
+        <!-- NAME + PRICE -->
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="fw-semibold mb-0">{{ item.name }}</h6>
+            <span class="price-tag">₹{{ item.price }}</span>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="mt-3 d-flex gap-2 flex-wrap">
+
+            <a href="/vendor/menu/update/{{ item.id }}/"
+               class="btn btn-outline-success action-btn">
+                ✏ Edit
+            </a>
+
+            <a href="/vendor/menu/delete/{{ item.id }}/"
+               class="btn btn-outline-danger action-btn"
+               onclick="return confirm('Delete this item?')">
+                🗑 Delete
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="text-center mt-5">
+    <h5 class="text-muted">No menu items yet 😕</h5>
+
+    <a href="/vendor/menu/add/{{ restaurant.id }}/" class="btn btn-primary mt-3">
+        ➕ Add First Item
+    </a>
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

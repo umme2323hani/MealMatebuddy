@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .form-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .form-card {
+        max-width: 520px;
+        margin: auto;
+        border-radius: 22px;
+        background: rgba(255,255,255,0.92);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        padding: 25px;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        transition: all 0.2s ease;
+    }
+
+    .form-control:focus {
+        border-color: #ff6b6b;
+        box-shadow: 0 0 0 2px rgba(255,107,107,0.2);
+    }
+
+    .submit-btn {
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 10px;
+        transition: all 0.2s ease;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255,107,107,0.3);
+    }
+
+    .nav-btn {
+        border-radius: 10px;
+        font-size: 14px;
+    }
+</style>
+
+<!-- HEADER + NAV -->
+<div class="form-header">
+
+    <h3 class="fw-bold">🏪 Add Restaurant</h3>
+
+    <div class="d-flex gap-2">
+        <a href="/vendor/" class="btn btn-outline-secondary nav-btn">
+            ⬅ Dashboard
+        </a>
+
+        <a href="/orders/vendor/" class="btn btn-outline-dark nav-btn">
+            📦 Orders
+        </a>
+    </div>
+
+</div>
+
+<!-- FORM -->
+<div class="form-card">
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Restaurant Name</label>
+            <input type="text" name="name" class="form-control" placeholder="e.g. Spice Garden" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <input type="text" name="description" class="form-control" placeholder="Short description about your restaurant" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 submit-btn">
+            🚀 Add Restaurant
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

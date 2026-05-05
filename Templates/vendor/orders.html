@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .orders-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .order-card {
+        border-radius: 20px;
+        background: rgba(255,255,255,0.92);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        padding: 20px;
+        transition: all 0.25s ease;
+    }
+
+    .order-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    }
+
+    .status-badge {
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .pending { background:#fff3cd; color:#856404; }
+    .preparing { background:#cce5ff; color:#004085; }
+    .out { background:#d4edda; color:#155724; }
+    .done { background:#e2e3e5; color:#383d41; }
+
+    .action-btn {
+        border-radius: 10px;
+        font-size: 12px;
+        padding: 6px 12px;
+        margin-top: 5px;
+    }
+
+    .nav-btn {
+        border-radius: 10px;
+        font-size: 14px;
+    }
+
+    .item-box {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 10px;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+</style>
+
+<!-- HEADER -->
+<div class="orders-header">
+
+    <h3 class="fw-bold">📦 Orders</h3>
+
+    <div class="d-flex gap-2">
+        <a href="/vendor/" class="btn btn-outline-secondary nav-btn">
+            ⬅ Dashboard
+        </a>
+
+        <a href="/" class="btn btn-outline-dark nav-btn">
+            🏠 Home
+        </a>
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+{% for order in orders %}
+<div class="col-md-6">
+
+    <div class="order-card">
+
+        <!-- ORDER HEADER -->
+        <div class="d-flex justify-content-between align-items-center">
+            <strong>Order #{{ order.id }}</strong>
+
+            <span class="status-badge
+                {% if order.status == 'Pending' %}pending
+                {% elif order.status == 'Preparing' %}preparing
+                {% elif order.status == 'Out for Delivery' %}out
+                {% else %}done
+                {% endif %}
+            ">
+                {{ order.status }}
+            </span>
+        </div>
+
+        <!-- ITEMS -->
+        <div class="item-box">
+            {% for item in order.orderitem_set.all %}
+                🍽 {{ item.item.name }} × {{ item.quantity }} <br>
+            {% endfor %}
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="mt-3 d-flex gap-2 flex-wrap">
+
+            <a href="{% url 'update_order_status' order.id %}?status=Preparing"
+               class="btn btn-outline-primary action-btn">
+                Preparing
+            </a>
+
+            <a href="{% url 'update_order_status' order.id %}?status=Out for Delivery"
+               class="btn btn-outline-success action-btn">
+                Out
+            </a>
+
+            <a href="{% url 'update_order_status' order.id %}?status=Completed"
+               class="btn btn-dark action-btn">
+                Complete
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="text-center mt-5">
+    <h5 class="text-muted">No orders yet 📭</h5>
+    <a href="/" class="btn btn-primary mt-3">Go Home</a>
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

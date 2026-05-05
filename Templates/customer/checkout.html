@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .checkout-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .checkout-card {
+        border-radius: 20px;
+        background: rgba(255,255,255,0.92);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .payment-option {
+        border: 2px solid transparent;
+        border-radius: 14px;
+        padding: 14px;
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    .payment-option:hover {
+        border-color: #ff6b6b;
+        background: #fff5f5;
+    }
+
+    .payment-option input:checked + div {
+        color: #ff6b6b;
+    }
+
+    .payment-option input {
+        margin-right: 10px;
+        transform: scale(1.2);
+    }
+
+    .total-box {
+        background: #fff5f5;
+        border-radius: 14px;
+        padding: 15px;
+    }
+
+    .place-btn {
+        border-radius: 14px;
+        font-weight: 600;
+        padding: 12px;
+        transition: all 0.2s ease;
+    }
+
+    .place-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255,107,107,0.3);
+    }
+
+    .nav-btn {
+        border-radius: 10px;
+        font-size: 14px;
+    }
+
+    .summary-text {
+        font-size: 13px;
+        color: #6c757d;
+    }
+</style>
+
+<!-- HEADER + NAV -->
+<div class="checkout-header">
+
+    <h3 class="fw-bold">💳 Checkout</h3>
+
+    <div class="d-flex gap-2">
+        <a href="/orders/cart/" class="btn btn-outline-secondary nav-btn">
+            ⬅ Cart
+        </a>
+
+        <a href="/" class="btn btn-outline-dark nav-btn">
+            🏠 Home
+        </a>
+    </div>
+
+</div>
+
+<div class="card checkout-card p-4">
+
+    <!-- TOTAL -->
+    <div class="d-flex justify-content-between align-items-center total-box mb-3">
+        <span class="fw-semibold">Total Amount</span>
+        <span class="fw-bold fs-4">₹{{ order.total_price }}</span>
+    </div>
+
+    <p class="summary-text mb-4">
+        You're just one step away from your delicious meal 🍴
+    </p>
+
+    <!-- FORM -->
+    <form method="POST">
+        {% csrf_token %}
+
+        <h5 class="mb-3">Select Payment Method</h5>
+
+        <!-- COD -->
+        <label class="payment-option d-flex align-items-center mb-3">
+            <input type="radio" name="payment_method" value="COD" checked>
+            <div>
+                <strong>Cash on Delivery</strong><br>
+                <small class="text-muted">Pay after delivery</small>
+            </div>
+        </label>
+
+        <!-- ONLINE -->
+        <label class="payment-option d-flex align-items-center">
+            <input type="radio" name="payment_method" value="ONLINE">
+            <div>
+                <strong>Online Payment</strong><br>
+                <small class="text-muted">Secure & instant (demo)</small>
+            </div>
+        </label>
+
+        <!-- CTA -->
+        <button type="submit" class="btn btn-primary w-100 mt-4 place-btn">
+            🚀 Place Order
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .auth-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 75vh;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 420px;
+        padding: 30px;
+        border-radius: 22px;
+        background: rgba(255,255,255,0.9);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .auth-title {
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        transition: all 0.2s ease;
+    }
+
+    .form-control:focus {
+        border-color: #ff6b6b;
+        box-shadow: 0 0 0 2px rgba(255,107,107,0.2);
+    }
+
+    .signup-btn {
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 10px;
+        transition: all 0.2s ease;
+    }
+
+    .signup-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255,107,107,0.3);
+    }
+
+    .auth-footer {
+        text-align: center;
+        margin-top: 15px;
+    }
+</style>
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <!-- TITLE -->
+        <h3 class="auth-title">📝 Create Account</h3>
+
+        <!-- FORM -->
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <input type="text" name="username" class="form-control" placeholder="Username" required>
+            </div>
+
+            <div class="mb-3">
+                <input type="password" name="password" class="form-control" placeholder="Password" required>
+            </div>
+
+            <div class="mb-3">
+                <select name="user_type" class="form-control">
+                    <option value="customer">👤 Customer</option>
+                    <option value="vendor">🧑‍🍳 Vendor</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 signup-btn">
+                🚀 Signup
+            </button>
+
+        </form>
+
+        <!-- CLEAN FOOTER (NO BUTTONS) -->
+        <div class="auth-footer">
+            <p class="mt-3 text-muted">
+                Already have an account? Use the login option in the navbar.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

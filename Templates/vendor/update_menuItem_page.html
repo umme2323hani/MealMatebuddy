@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+    .form-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .form-card {
+        max-width: 550px;
+        margin: auto;
+        border-radius: 22px;
+        background: rgba(255,255,255,0.92);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        padding: 25px;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        transition: all 0.2s ease;
+        width: 100%;
+    }
+
+    .form-control:focus {
+        border-color: #ff6b6b;
+        box-shadow: 0 0 0 2px rgba(255,107,107,0.2);
+    }
+
+    .submit-btn {
+        border-radius: 12px;
+        font-weight: 600;
+        padding: 10px;
+        transition: all 0.2s ease;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(255,107,107,0.3);
+    }
+
+    .nav-btn {
+        border-radius: 10px;
+        font-size: 14px;
+    }
+</style>
+
+<!-- HEADER -->
+<div class="form-header">
+
+    <h3 class="fw-bold">✏ Update Menu Item</h3>
+
+    <div class="d-flex gap-2">
+        <a href="/vendor/menu/{{ item.restaurant.id }}/" class="btn btn-outline-secondary nav-btn">
+            ⬅ Back to Menu
+        </a>
+
+        <a href="/vendor/" class="btn btn-outline-dark nav-btn">
+            🏠 Dashboard
+        </a>
+    </div>
+
+</div>
+
+<!-- FORM -->
+<div class="form-card">
+
+    <form method="POST" action="{% url 'update_menuItem' item.id %}">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Item Name</label>
+            <input type="text" name="name" value="{{ item.name }}" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" rows="3" required>{{ item.description }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Price (₹)</label>
+            <input type="number" name="price" step="0.01" value="{{ item.price }}" class="form-control" required>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" name="is_veg"
+                   {% if item.is_veg %}checked{% endif %}>
+            <label class="form-check-label">Vegetarian</label>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Image URL</label>
+            <input type="url" name="picture" value="{{ item.picture }}" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 submit-btn">
+            🚀 Update Item
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

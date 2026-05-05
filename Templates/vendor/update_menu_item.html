@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h3 class="fw-bold mb-4">✏ Update Menu Item</h3>
+
+    <div class="card p-4 shadow-soft col-md-6 mx-auto">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label>Item Name</label>
+                <input type="text" name="name" value="{{ item.name }}" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label>Price (₹)</label>
+                <input type="number" name="price" value="{{ item.price }}" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                🚀 Update Item
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
